@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: {
@@ -28,6 +29,32 @@
                 700: '#9a5643',
                 800: '#7f463b',
                 900: '#673a33',
+                950: '#3c1e1a',
+              },
+              gold: {
+                100: '#fbf3db',
+                200: '#f5e2b0',
+                300: '#efcd80',
+                400: '#e9b351',
+                500: '#dfa12f', // Base Gold
+                600: '#c28321',
+                700: '#9a621c',
+                800: '#7d4e1c',
+                900: '#66401b',
+              },
+              night: {
+                800: '#1e293b',
+                900: '#0f172a',
+                950: '#020617',
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
               }
             }
           }
@@ -40,11 +67,14 @@
         width: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #f1f1f1; 
+        background: transparent; 
       }
       ::-webkit-scrollbar-thumb {
         background: #d0a383; 
         border-radius: 4px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #7d4e1c; /* Dark gold */
       }
       ::-webkit-scrollbar-thumb:hover {
         background: #b96d50; 
@@ -58,14 +88,22 @@
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
           background-color: white !important;
+          color: black !important;
         }
-        /* Ensure text is black for printing */
-        p, h1, h2, h3, h4, h5, h6, li, span, strong {
+        /* Ensure text is black for printing regardless of theme */
+        p, h1, h2, h3, h4, h5, h6, li, span, strong, div {
           color: #000 !important;
+          background-color: transparent !important;
+          box-shadow: none !important;
+          text-shadow: none !important;
         }
-        /* Hide generic backgrounds from screen layout */
-        .bg-bible-50, .bg-slate-50 {
+        /* Reset generic backgrounds */
+        .bg-bible-50, .bg-slate-50, .dark .bg-night-950 {
           background-color: white !important;
+        }
+        /* Hide UI elements specifically */
+        .no-print {
+          display: none !important;
         }
       }
     </style>
@@ -82,7 +120,7 @@
 }
 </script>
 </head>
-  <body class="bg-bible-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <body class="bg-bible-50 text-slate-800 antialiased min-h-screen flex flex-col transition-colors duration-300">
     <div id="root" class="flex-grow flex flex-col"></div>
   </body>
 </html>
