@@ -1,0 +1,5 @@
+{
+  "name": "BiblioLens AI",
+  "description": "Um assistente de estudo bíblico inteligente que explica versículos com profundidade teológica, contexto histórico e fontes reais usando Google Search Grounding.",
+  "requestFramePermissions": []
+}
